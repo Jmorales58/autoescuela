@@ -1,0 +1,194 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { ESCUELA } from "../consts";
+---
+
+<Legal
+  title="Política de Privacidad · Primera Marcha"
+  description="Cómo Primera Marcha, escuela de manejo de Córdoba, trata los datos personales de sus alumnos y consultantes, conforme a la Ley 25.326."
+  titulo="Política de Privacidad"
+  actualizado="1 de agosto de 2026"
+>
+  <p>
+    En <strong>{ESCUELA.nombre}</strong> tratamos los datos personales que nos
+    confiás con el cuidado que corresponde. Esta política explica qué
+    información recolectamos, para qué la usamos y qué derechos tenés sobre
+    ella, de acuerdo con la <strong>Ley N° 25.326 de Protección de los Datos
+    Personales</strong> de la República Argentina y su normativa
+    complementaria.
+  </p>
+
+  <h2>1. Responsable del tratamiento</h2>
+  <ul>
+    <li><strong>Responsable:</strong> {ESCUELA.nombre} — {ESCUELA.rubro}</li>
+    <li>
+      <strong>Domicilio:</strong> {ESCUELA.calle}, {ESCUELA.barrio}, {ESCUELA.ciudad},
+      Provincia de {ESCUELA.provincia}, Argentina
+    </li>
+    <li><strong>Correo de contacto:</strong> <a href={`mailto:${ESCUELA.email}`}>{ESCUELA.email}</a></li>
+    <li><strong>Teléfono / WhatsApp:</strong> {ESCUELA.telVisible}</li>
+  </ul>
+
+  <h2>2. Qué datos recolectamos</h2>
+
+  <h3>2.1. Navegación en este sitio</h3>
+  <p>
+    Este sitio es una página informativa. <strong>No tiene formularios de
+    contacto, registro de usuarios ni área privada.</strong> No te pedimos
+    ningún dato para navegarlo ni para ver los precios.
+  </p>
+
+  <h3>2.2. Cuando nos escribís</h3>
+  <p>
+    Si nos contactás por WhatsApp, teléfono, correo electrónico o redes
+    sociales, recibimos los datos que vos elijas darnos, que habitualmente son:
+  </p>
+  <ul>
+    <li>Nombre y apellido</li>
+    <li>Número de teléfono</li>
+    <li>Correo electrónico, si nos escribís por esa vía</li>
+    <li>
+      La información que nos cuentes sobre tu experiencia manejando, para poder
+      recomendarte un plan de clases
+    </li>
+  </ul>
+
+  <h3>2.3. Cuando contratás clases</h3>
+  <p>
+    Si contratás un combo o clases sueltas, además necesitamos, por motivos
+    contractuales, de seguro y de seguridad vial:
+  </p>
+  <ul>
+    <li>Número de DNI y fecha de nacimiento</li>
+    <li>Domicilio, cuando la clase se toma en tu casa</li>
+    <li>Datos de tu licencia de conducir, si ya tenés una</li>
+    <li>
+      Autorización firmada de madre, padre o tutor, en el caso de personas
+      menores de 18 años
+    </li>
+    <li>
+      Comprobantes de pago. <strong>No almacenamos números completos de tarjeta
+      ni datos bancarios sensibles:</strong> esos datos los procesa
+      directamente la entidad de cobro correspondiente
+    </li>
+  </ul>
+
+  <h2>3. Para qué usamos tus datos</h2>
+  <ul>
+    <li>Responder tus consultas y pasarte presupuestos</li>
+    <li>Coordinar días, horarios y puntos de encuentro de las clases</li>
+    <li>Emitir comprobantes y llevar el control administrativo de los pagos</li>
+    <li>
+      Cumplir con las obligaciones del seguro de la escuela y con la normativa
+      aplicable a los vehículos de práctica
+    </li>
+    <li>
+      Avisarte de cambios de horario, reprogramaciones o novedades del servicio
+      que contrataste
+    </li>
+    <li>
+      Enviarte promociones, sólo si nos diste tu consentimiento para eso. Podés
+      pedir que dejemos de hacerlo en cualquier momento
+    </li>
+  </ul>
+  <p>
+    <strong>No vendemos, alquilamos ni cedemos tus datos a terceros con fines
+    comerciales.</strong>
+  </p>
+
+  <h2>4. Base legal</h2>
+  <p>
+    El tratamiento se apoya en tu <strong>consentimiento libre, expreso e
+    informado</strong>, que se manifiesta cuando nos contactás o contratás
+    nuestros servicios; en la <strong>ejecución del contrato</strong> de clases
+    de manejo; y en el <strong>cumplimiento de obligaciones legales</strong>,
+    fiscales y de seguros que nos alcanzan.
+  </p>
+
+  <h2>5. Con quién compartimos información</h2>
+  <p>Solamente con quienes es imprescindible para prestarte el servicio:</p>
+  <ul>
+    <li>
+      <strong>WhatsApp / Meta Platforms:</strong> si nos escribís por WhatsApp, la
+      conversación se rige además por las políticas de esa plataforma, sobre las
+      que no tenemos control
+    </li>
+    <li>
+      <strong>Compañía aseguradora:</strong> los datos del alumno que va al volante,
+      cuando la póliza lo exige
+    </li>
+    <li>
+      <strong>Procesadores de pago y estudio contable:</strong> para la emisión de
+      comprobantes y el cumplimiento de obligaciones impositivas
+    </li>
+    <li>
+      <strong>Autoridades públicas:</strong> únicamente ante un requerimiento
+      fundado de autoridad judicial o administrativa competente
+    </li>
+  </ul>
+
+  <h2>6. Cuánto tiempo los conservamos</h2>
+  <p>
+    Los datos de consultas que no derivan en una contratación se conservan hasta
+    doce meses. Los datos de alumnos se conservan mientras dure la relación y,
+    luego, por los plazos que exijan las normas fiscales y de prescripción de
+    acciones. Cumplidos esos plazos, se eliminan o se anonimizan.
+  </p>
+
+  <h2>7. Cookies</h2>
+  <p>
+    Este sitio <strong>no utiliza cookies de publicidad, de perfilado ni de
+    seguimiento entre sitios.</strong> Tampoco tiene píxeles de redes sociales.
+    Sólo puede usar cookies estrictamente técnicas necesarias para que la página
+    se muestre correctamente. Si en el futuro incorporamos herramientas de
+    medición, vamos a informarlo y a pedir tu consentimiento previo.
+  </p>
+
+  <h2>8. Menores de edad</h2>
+  <p>
+    Tomamos alumnos desde los 17 años, siempre con autorización firmada de la
+    madre, el padre o quien ejerza la tutela, quien también presta el
+    consentimiento para el tratamiento de los datos de la persona menor de edad.
+  </p>
+
+  <h2>9. Seguridad</h2>
+  <p>
+    Aplicamos medidas técnicas y organizativas razonables para evitar la
+    adulteración, pérdida, consulta o tratamiento no autorizado de los datos.
+    Sólo acceden a ellos las personas del equipo que los necesitan para su
+    tarea. Ningún sistema es infalible, pero nos comprometemos a actuar con
+    diligencia y a informarte si ocurriera un incidente que te afecte.
+  </p>
+
+  <h2>10. Tus derechos</h2>
+  <p>
+    Podés ejercer en cualquier momento los derechos de <strong>acceso,
+    rectificación, actualización y supresión</strong> de tus datos personales,
+    así como retirar el consentimiento prestado. Para hacerlo, escribinos a
+    <a href={`mailto:${ESCUELA.email}`}>{ESCUELA.email}</a> o acercate a
+    {ESCUELA.calle}, {ESCUELA.ciudad}, acreditando tu identidad. Respondemos
+    dentro de los plazos que fija la ley.
+  </p>
+
+  <div class="nota">
+    <p>
+      El titular de los datos personales tiene la facultad de ejercer el derecho
+      de acceso a los mismos en forma gratuita a intervalos no inferiores a seis
+      meses, salvo que se acredite un interés legítimo al efecto, conforme lo
+      establecido en el artículo 14, inciso 3 de la Ley N° 25.326.
+    </p>
+    <p>
+      La <strong>Agencia de Acceso a la Información Pública</strong>, en su
+      carácter de órgano de control de la Ley N° 25.326, tiene la atribución de
+      atender las denuncias y reclamos que se interpongan con relación al
+      incumplimiento de las normas sobre protección de datos personales.
+    </p>
+  </div>
+
+  <h2>11. Cambios en esta política</h2>
+  <p>
+    Podemos actualizar esta política si cambian nuestros servicios o la
+    normativa aplicable. La versión vigente es siempre la publicada en esta
+    página, con su fecha de última actualización arriba del todo.
+  </p>
+</Legal>

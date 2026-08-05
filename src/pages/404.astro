@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import IconoWhatsapp from "../components/IconoWhatsapp.astro";
+import { WA_GENERAL } from "../consts";
+---
+
+<Base
+  title="Página no encontrada · Primera Marcha"
+  description="La página que buscás no existe."
+>
+  <section class="mx-auto max-w-3xl px-5 py-24 text-center lg:py-32">
+    <p class="font-display text-7xl font-extrabold text-amber">404</p>
+    <h1 class="mt-4 text-4xl sm:text-5xl">Te pasaste de calle</h1>
+    <p class="mx-auto mt-5 max-w-md text-[17px] leading-relaxed text-ink-70">
+      Esta página no existe o la movimos de lugar. Volvé al inicio o escribinos
+      directamente.
+    </p>
+    <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+      <a
+        href="/"
+        class="inline-flex items-center justify-center rounded-card border-2 border-ink px-6 py-3.5 font-semibold transition-colors hover:bg-ink hover:text-paper"
+        >Volver al inicio</a
+      >
+      <a
+        href={WA_GENERAL}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center justify-center gap-2.5 rounded-card bg-wa px-6 py-3.5 font-semibold text-white transition-colors hover:bg-wa-dark"
+      >
+        <IconoWhatsapp />
+        Escribinos
+      </a>
+    </div>
+  </section>
+</Base>

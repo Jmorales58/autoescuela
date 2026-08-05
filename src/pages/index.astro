@@ -1,0 +1,588 @@
+---
+import Base from "../layouts/Base.astro";
+import IconoWhatsapp from "../components/IconoWhatsapp.astro";
+import {
+  COMBOS,
+  ESCUELA,
+  EXTRAS,
+  FAQS,
+  TESTIMONIOS,
+  ZONAS,
+  wa,
+  WA_GENERAL,
+} from "../consts";
+
+const precio = (n: number) => "$" + n.toLocaleString("es-AR");
+
+const perfiles = [
+  {
+    titulo: "Nunca manejaste",
+    texto:
+      "Ni un metro, ni en el campo, ni el auto de tu viejo. Arrancamos por dónde hay que arrancar: sentarte, acomodar el asiento y entender el embrague sin que nadie te apure.",
+  },
+  {
+    titulo: "Tenés la licencia guardada",
+    texto:
+      "La sacaste hace años y nunca más manejaste. Sabés que sabés, pero te falta el envión. En cuatro clases volvés a salir sola o solo.",
+  },
+  {
+    titulo: "Rendís en dos semanas",
+    texto:
+      "Ya tenés el turno y te agarró el nervio. Practicamos el circuito, el estacionamiento en paralelo y la rampa hasta que te salga dormido.",
+  },
+  {
+    titulo: "Manejás pero esquivás cosas",
+    texto:
+      "Vas al trabajo y volvés, pero evitás la Circunvalación, las rotondas y estacionar en el centro. Trabajamos justo eso.",
+  },
+];
+
+const pasos = [
+  {
+    n: "01",
+    titulo: "Escribinos por WhatsApp",
+    texto:
+      "Contanos si arrancás de cero o ya manejaste algo. Te respondemos con una recomendación honesta de cuántas clases necesitás.",
+  },
+  {
+    n: "02",
+    titulo: "Armamos tu plan",
+    texto:
+      "Elegís combo, días y horarios. Coordinamos punto de encuentro cerca de tu casa o trabajo. Podés empezar esta misma semana.",
+  },
+  {
+    n: "03",
+    titulo: "Manejás vos, desde la primera clase",
+    texto:
+      "Nada de mirar cómo maneja el instructor. Te subís al asiento del conductor el primer día, en un auto con doble comando y seguro.",
+  },
+  {
+    n: "04",
+    titulo: "Rendís tranquilo",
+    texto:
+      "Hacemos un simulacro completo del examen y, si querés, vas a rendir con nuestro auto y nuestro instructor al lado.",
+  },
+];
+
+const equipo = [
+  {
+    nombre: "Martín",
+    anios: "14 años dando clases",
+    detalle: "El paciente del equipo. Especialista en alumnos que arrancan con miedo.",
+  },
+  {
+    nombre: "Carla",
+    anios: "9 años dando clases",
+    detalle: "Da la mayoría de las clases a mujeres que nunca manejaron. Turnos de mañana.",
+  },
+  {
+    nombre: "Diego",
+    anios: "6 años dando clases",
+    detalle: "Ruta, Circunvalación y manejo defensivo. Turnos de tarde y sábados.",
+  },
+];
+---
+
+<Base
+  title="Primera Marcha · Escuela de manejo en Córdoba — Clases y combos desde $190.000"
+  description="Escuela de manejo en Córdoba Capital, B° General Paz. Clases individuales con doble comando, seguro y auto para rendir el examen. Combos desde $190.000. Consultá por WhatsApp."
+>
+  <!-- ================= HERO ================= -->
+  <section class="relative overflow-hidden border-b-2 border-ink/10 bg-paper">
+    <div
+      class="pointer-events-none absolute -top-24 -right-24 h-[420px] w-[420px] rounded-full bg-amber/20 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="relative mx-auto grid max-w-6xl gap-12 px-5 py-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-20">
+      <div>
+        <p
+          class="inline-flex items-center gap-2 rounded-full border-2 border-ink/12 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-ink-70"
+        >
+          <span class="text-amber-dark">★★★★★</span>
+          4,9 en Google · más de 2.300 alumnos desde {ESCUELA.desde}
+        </p>
+
+        <h1 class="mt-6 text-[2.6rem] leading-[1.03] sm:text-6xl">
+          Aprendé a manejar en Córdoba<span class="text-amber-dark">.</span><br />
+          <span class="relative inline-block">
+            <span class="relative z-10">De una vez por todas.</span>
+            <span
+              class="absolute inset-x-0 bottom-1 z-0 h-3.5 bg-amber sm:h-5"
+              aria-hidden="true"></span>
+          </span>
+        </h1>
+
+        <p class="mt-6 max-w-xl text-[17.5px] leading-relaxed text-ink-70">
+          Clases individuales, auto con doble comando y un instructor que no te
+          grita. Practicás en las calles donde después vas a manejar de verdad:
+          General Paz, el microcentro, avenida Colón y la Circunvalación.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={WA_GENERAL}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center gap-2.5 rounded-card bg-wa px-6 py-4 text-[16px] font-semibold text-white transition-colors hover:bg-wa-dark"
+          >
+            <IconoWhatsapp class="h-[22px] w-[22px]" />
+            Consultar por WhatsApp
+          </a>
+          <a
+            href="#combos"
+            class="inline-flex items-center justify-center gap-2 rounded-card border-2 border-ink px-6 py-4 text-[16px] font-semibold transition-colors hover:bg-ink hover:text-paper"
+          >
+            Ver combos y precios
+          </a>
+        </div>
+
+        <ul class="mt-9 grid gap-x-6 gap-y-2.5 text-[14.5px] text-ink-70 sm:grid-cols-2">
+          {
+            [
+              "Auto con doble comando y seguro de escuela",
+              "Instructores matriculados",
+              "Te pasamos a buscar por tu casa",
+              "Auto disponible para rendir el examen",
+            ].map((t) => (
+              <li class="flex items-start gap-2.5">
+                <svg
+                  viewBox="0 0 20 20"
+                  class="mt-0.5 h-[18px] w-[18px] shrink-0 text-amber-dark"
+                  fill="currentColor"
+                >
+                  <path d="M10 0a10 10 0 1 0 0 20A10 10 0 0 0 10 0Zm4.7 7.6-5.4 5.9a1 1 0 0 1-1.5 0L5.3 10.9a1 1 0 1 1 1.5-1.4l1.8 2 4.6-5.2a1 1 0 1 1 1.5 1.3Z" />
+                </svg>
+                {t}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Ficha de oferta -->
+      <div class="relative">
+        <div class="rounded-card border-2 border-ink bg-ink p-7 text-paper shadow-[8px_8px_0_0_var(--color-amber)]">
+          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber">
+            Para arrancar
+          </p>
+          <p class="mt-3 font-display text-[2.15rem] leading-none font-extrabold">
+            Primera clase de<br />30 minutos, sin cargo
+          </p>
+          <p class="mt-4 text-[15px] leading-relaxed text-paper/65">
+            Venís, manejás un rato en una zona tranquila y ahí decidís. Sin
+            compromiso de contratar nada y sin dejar seña.
+          </p>
+
+          <ul class="mt-6 space-y-2.5 border-t border-paper/15 pt-6 text-[14.5px] text-paper/80">
+            <li class="flex justify-between gap-3">
+              <span>Clase suelta de 1 hora</span><span class="font-semibold text-amber">$48.000</span>
+            </li>
+            <li class="flex justify-between gap-3">
+              <span>Combos desde</span><span class="font-semibold text-amber">$190.000</span>
+            </li>
+            <li class="flex justify-between gap-3">
+              <span>Efectivo o transferencia</span><span class="font-semibold text-amber">10% off</span>
+            </li>
+          </ul>
+
+          <a
+            href={wa("Hola! Quiero la clase de prueba de 30 minutos sin cargo.")}
+            target="_blank"
+            rel="noopener"
+            class="mt-7 flex items-center justify-center gap-2 rounded-card bg-amber px-5 py-3.5 font-semibold text-ink transition-colors hover:bg-amber-dark"
+          >
+            Reservar la clase de prueba
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-2 linea-ruta opacity-70" aria-hidden="true"></div>
+  </section>
+
+  <!-- ================= NÚMEROS ================= -->
+  <section class="bg-ink text-paper">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-5 py-10 lg:grid-cols-4">
+      {
+        [
+          ["2.300+", "alumnos formados"],
+          ["9 de 10", "aprueban en el primer intento"],
+          ["14", "años en el mismo barrio"],
+          ["6", "autos, todos con doble comando"],
+        ].map(([dato, texto]) => (
+          <div class="px-2">
+            <p class="font-display text-3xl font-extrabold text-amber sm:text-4xl">{dato}</p>
+            <p class="mt-1 text-[14px] leading-snug text-paper/60">{texto}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ================= PERFILES ================= -->
+  <section class="mx-auto max-w-6xl px-5 py-16 lg:py-24">
+    <div class="max-w-2xl">
+      <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-dark">
+        Nos pasa todos los días
+      </p>
+      <h2 class="mt-3 text-4xl sm:text-[2.75rem]">¿En cuál te reconocés?</h2>
+      <p class="mt-4 text-[17px] text-ink-70">
+        No armamos un curso genérico y listo. Según cómo llegues, cambia por
+        dónde empezamos y cuántas clases te van a hacer falta.
+      </p>
+    </div>
+
+    <div class="mt-11 grid gap-px overflow-hidden rounded-card border-2 border-ink/12 bg-ink/12 sm:grid-cols-2">
+      {
+        perfiles.map((p, i) => (
+          <div class="bg-paper p-7">
+            <span class="font-display text-[13px] font-bold text-amber-dark">
+              0{i + 1}
+            </span>
+            <h3 class="mt-2 text-xl">{p.titulo}</h3>
+            <p class="mt-2.5 text-[15.5px] leading-relaxed text-ink-70">{p.texto}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ================= COMBOS ================= -->
+  <section id="combos" class="border-y-2 border-ink/10 bg-paper-2 py-16 lg:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="max-w-2xl">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-dark">
+          Precios de agosto 2026
+        </p>
+        <h2 class="mt-3 text-4xl sm:text-[2.75rem]">Combos de clases</h2>
+        <p class="mt-4 text-[17px] text-ink-70">
+          Todas las clases son individuales, de 60 minutos reales, con el mismo
+          instructor de principio a fin. Los combos no vencen: los usás al ritmo
+          que puedas.
+        </p>
+      </div>
+
+      <div class="mt-11 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {
+          COMBOS.map((c) => (
+            <article
+              class={`flex flex-col rounded-card border-2 p-6 ${
+                c.destacado
+                  ? "border-ink bg-ink text-paper shadow-[6px_6px_0_0_var(--color-amber)]"
+                  : "border-ink/15 bg-paper"
+              }`}
+            >
+              {c.destacado && (
+                <span class="mb-4 -mt-1 self-start bg-amber px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-ink">
+                  El más elegido
+                </span>
+              )}
+
+              <h3 class="text-[1.6rem]">{c.nombre}</h3>
+              <p
+                class={`mt-1.5 text-[14px] leading-snug ${c.destacado ? "text-paper/60" : "text-ink-45"}`}
+              >
+                {c.para}
+              </p>
+
+              <p class="mt-6 font-display text-[2.3rem] leading-none font-extrabold">
+                {precio(c.precio)}
+              </p>
+              <p
+                class={`mt-2 text-[13.5px] ${c.destacado ? "text-paper/60" : "text-ink-45"}`}
+              >
+                {c.clases}
+                {c.cuotas && <> · 3 cuotas de {precio(c.cuotas)}</>}
+              </p>
+
+              <ul
+                class={`mt-6 flex-1 space-y-2.5 border-t pt-6 text-[14.5px] leading-snug ${
+                  c.destacado ? "border-paper/15 text-paper/80" : "border-ink/12 text-ink-70"
+                }`}
+              >
+                {c.incluye.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-amber-dark" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href={wa(c.msg)}
+                target="_blank"
+                rel="noopener"
+                class={`mt-7 flex items-center justify-center gap-2 rounded-card px-4 py-3.5 font-semibold transition-colors ${
+                  c.destacado
+                    ? "bg-amber text-ink hover:bg-amber-dark"
+                    : "border-2 border-ink hover:bg-ink hover:text-paper"
+                }`}
+              >
+                <IconoWhatsapp class="h-[19px] w-[19px]" />
+                Lo quiero
+              </a>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Extras -->
+      <div class="mt-12 grid gap-8 rounded-card border-2 border-ink/15 bg-paper p-7 lg:grid-cols-[1fr_1.25fr] lg:p-9">
+        <div>
+          <h3 class="text-2xl">Sueltas y adicionales</h3>
+          <p class="mt-3 text-[15.5px] leading-relaxed text-ink-70">
+            Si no querés atarte a un combo o necesitás algo puntual, también se
+            puede. Todo se paga clase por clase.
+          </p>
+          <p class="mt-5 text-[13.5px] leading-relaxed text-ink-45">
+            10% de descuento pagando en efectivo o por transferencia. Tarjeta de
+            crédito en 3 cuotas sin interés.
+          </p>
+        </div>
+
+        <ul class="space-y-3">
+          {
+            EXTRAS.map(([nombre, valor]) => (
+              <li class="flex flex-col border-b border-dotted border-ink/25 pb-2.5 text-[15.5px] sm:flex-row sm:items-end sm:gap-3 sm:border-0 sm:pb-0">
+                <span class="text-ink-70">{nombre}</span>
+                <span
+                  class="mb-1.5 hidden h-px flex-1 border-b border-dotted border-ink/25 sm:block"
+                  aria-hidden="true"
+                />
+                <span class="font-semibold whitespace-nowrap">{valor}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CÓMO FUNCIONA ================= -->
+  <section id="como-funciona" class="mx-auto max-w-6xl px-5 py-16 lg:py-24">
+    <div class="max-w-2xl">
+      <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-dark">
+        Sin vueltas
+      </p>
+      <h2 class="mt-3 text-4xl sm:text-[2.75rem]">Cómo es empezar</h2>
+    </div>
+
+    <ol class="mt-11 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+      {
+        pasos.map((p) => (
+          <li>
+            <div class="flex items-center gap-3">
+              <span class="font-display text-[2.6rem] leading-none font-extrabold text-amber">
+                {p.n}
+              </span>
+              <span class="h-0.5 flex-1 bg-ink/12" aria-hidden="true" />
+            </div>
+            <h3 class="mt-4 text-lg">{p.titulo}</h3>
+            <p class="mt-2 text-[15.5px] leading-relaxed text-ink-70">{p.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- ================= NOSOTROS ================= -->
+  <section id="nosotros" class="border-y-2 border-ink/10 bg-paper-2 py-16 lg:py-24">
+    <div class="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1fr_1fr] lg:gap-16">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-dark">
+          Quiénes somos
+        </p>
+        <h2 class="mt-3 text-4xl sm:text-[2.75rem]">
+          Catorce años en la misma esquina de General Paz
+        </h2>
+        <div class="mt-6 space-y-4 text-[16.5px] leading-relaxed text-ink-70">
+          <p>
+            Primera Marcha abrió en {ESCUELA.desde} en {ESCUELA.calle}, a tres
+            cuadras de la plaza. Empezamos con un Fiat Uno y un instructor.
+            Seguimos en el mismo local, ahora con seis autos y tres instructores
+            matriculados.
+          </p>
+          <p>
+            No hacemos clases grupales ni te subimos a un auto con otros cuatro
+            alumnos mirando. Cada clase es tuya, con el mismo instructor todas
+            las veces, así no tenés que volver a explicar desde cero qué te
+            cuesta.
+          </p>
+          <p>
+            Todos los autos tienen doble comando, seguro de escuela de conducción
+            y están habilitados para circular como vehículo de práctica.
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-45">
+            Puntos de encuentro habituales
+          </p>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {
+              ZONAS.map((z) => (
+                <li class="rounded-full border-2 border-ink/12 bg-paper px-3 py-1 text-[13.5px] text-ink-70">
+                  {z}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-3 text-[14px] text-ink-45">
+            ¿Tu barrio no está en la lista? Preguntá igual, casi siempre llegamos.
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        {
+          equipo.map((i) => (
+            <div class="flex gap-4 rounded-card border-2 border-ink/15 bg-paper p-5">
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-amber font-display text-lg font-extrabold text-ink">
+                {i.nombre.charAt(0)}
+              </span>
+              <div>
+                <h3 class="text-lg">{i.nombre}</h3>
+                <p class="text-[13px] font-semibold text-amber-dark">{i.anios}</p>
+                <p class="mt-1.5 text-[15px] leading-relaxed text-ink-70">{i.detalle}</p>
+              </div>
+            </div>
+          ))
+        }
+
+        <div class="rounded-card border-2 border-ink bg-ink p-6 text-paper">
+          <h3 class="text-lg text-amber">Nuestros autos</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-paper/70">
+            Cuatro Volkswagen Gol Trend y un Peugeot 208, todos manuales, más un
+            Chevrolet Onix con caja automática. Doble comando de pedales,
+            espejos adicionales y cartel de escuela reglamentario.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIOS ================= -->
+  <section class="mx-auto max-w-6xl px-5 py-16 lg:py-24">
+    <div class="max-w-2xl">
+      <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-dark">
+        Lo que dicen
+      </p>
+      <h2 class="mt-3 text-4xl sm:text-[2.75rem]">Alumnos que ya andan solos</h2>
+    </div>
+
+    <div class="mt-11 grid gap-5 md:grid-cols-3">
+      {
+        TESTIMONIOS.map((t) => (
+          <figure class="flex flex-col rounded-card border-2 border-ink/15 bg-white p-6">
+            <p class="text-[15px] text-amber-dark" aria-label="5 de 5 estrellas">
+              ★★★★★
+            </p>
+            <blockquote class="mt-3 flex-1 text-[16px] leading-relaxed text-ink-70">
+              «{t.texto}»
+            </blockquote>
+            <figcaption class="mt-5 border-t-2 border-ink/10 pt-4">
+              <p class="font-display font-bold">{t.nombre}</p>
+              <p class="text-[13.5px] text-ink-45">
+                {t.barrio} · {t.combo}
+              </p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ================= PREGUNTAS ================= -->
+  <section id="preguntas" class="border-y-2 border-ink/10 bg-paper-2 py-16 lg:py-24">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-dark">
+          Antes de escribirnos
+        </p>
+        <h2 class="mt-3 text-4xl sm:text-[2.75rem]">Preguntas frecuentes</h2>
+        <p class="mt-4 text-[16.5px] leading-relaxed text-ink-70">
+          Si tu duda no está acá, mandanos un mensaje. Contesta una persona, no
+          un bot.
+        </p>
+        <a
+          href={wa("Hola! Tengo una consulta sobre las clases.")}
+          target="_blank"
+          rel="noopener"
+          class="mt-6 inline-flex items-center gap-2 rounded-card border-2 border-ink px-5 py-3 font-semibold transition-colors hover:bg-ink hover:text-paper"
+        >
+          <IconoWhatsapp class="h-[19px] w-[19px]" />
+          Preguntar por WhatsApp
+        </a>
+      </div>
+
+      <div class="divide-y-2 divide-ink/10 border-y-2 border-ink/10">
+        {
+          FAQS.map((f) => (
+            <details class="group py-1">
+              <summary class="flex items-start justify-between gap-5 py-4 font-display text-[17.5px] font-bold">
+                {f.q}
+                <span
+                  class="faq-cruz mt-1 shrink-0 text-2xl leading-none text-amber-dark transition-transform duration-200"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="pr-10 pb-5 text-[15.5px] leading-relaxed text-ink-70">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA FINAL ================= -->
+  <section class="bg-ink text-paper">
+    <div class="mx-auto max-w-6xl px-5 py-16 lg:py-24">
+      <div class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+        <div>
+          <h2 class="text-4xl sm:text-[3rem]">
+            El primer paso es un mensaje.<br />
+            <span class="text-amber">El segundo, arrancar el auto.</span>
+          </h2>
+          <p class="mt-5 max-w-lg text-[17px] leading-relaxed text-paper/65">
+            Escribinos y en el día te decimos cuántas clases necesitás, cuánto
+            sale y cuándo podés empezar. Sin insistir después ni llamarte diez
+            veces.
+          </p>
+          <a
+            href={WA_GENERAL}
+            target="_blank"
+            rel="noopener"
+            class="mt-8 inline-flex items-center gap-2.5 rounded-card bg-wa px-7 py-4 text-[17px] font-semibold text-white transition-colors hover:bg-wa-dark"
+          >
+            <IconoWhatsapp class="h-[22px] w-[22px]" />
+            {ESCUELA.telVisible}
+          </a>
+        </div>
+
+        <div class="rounded-card border-2 border-paper/20 p-6">
+          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-amber">
+            Dónde estamos
+          </p>
+          <address class="mt-3 text-[17px] not-italic leading-relaxed">
+            {ESCUELA.calle}<br />
+            {ESCUELA.barrio}, {ESCUELA.ciudad}
+          </address>
+          <dl class="mt-5 space-y-1.5 text-[14.5px] text-paper/65">
+            {
+              ESCUELA.horarios.map(([dia, hora]) => (
+                <div class="flex justify-between gap-4">
+                  <dt>{dia}</dt>
+                  <dd class="text-paper/90">{hora}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

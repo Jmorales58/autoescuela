@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+
+  /* Paleta: asfalto + señalética vial */
+  --color-ink: #14110f;
+  --color-ink-70: #423b35;
+  --color-ink-45: #6f665e;
+  --color-paper: #f6f2ea;
+  --color-paper-2: #ece6da;
+  --color-amber: #f5b800;
+  --color-amber-dark: #d29c00;
+  --color-wa: #1faa54;
+  --color-wa-dark: #16833f;
+
+  --radius-card: 4px;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Franja de peligro tipo cordón de obra */
+.franja {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-ink) 0 14px,
+    var(--color-amber) 14px 28px
+  );
+}
+
+/* Línea discontinua central de la ruta */
+.linea-ruta {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-amber) 0 34px,
+    transparent 34px 62px
+  );
+}
+
+/* Acordeón nativo de las preguntas frecuentes */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-cruz {
+  transform: rotate(45deg);
+}

@@ -1,0 +1,89 @@
+---
+import Logo from "./Logo.astro";
+import IconoWhatsapp from "./IconoWhatsapp.astro";
+import { ESCUELA, WA_GENERAL } from "../consts";
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="bg-ink text-paper">
+  <div class="h-1.5 franja"></div>
+
+  <div class="mx-auto max-w-6xl px-5 py-14">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <Logo tono="claro" />
+        <p class="mt-5 max-w-sm text-[15px] leading-relaxed text-paper/60">
+          Escuela de manejo en Córdoba Capital desde {ESCUELA.desde}. Clases
+          individuales en auto con doble comando, seguro de escuela e
+          instructores matriculados.
+        </p>
+        <a
+          href={WA_GENERAL}
+          target="_blank"
+          rel="noopener"
+          class="mt-6 inline-flex items-center gap-2 rounded-card bg-wa px-4 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-wa-dark"
+        >
+          <IconoWhatsapp />
+          {ESCUELA.telVisible}
+        </a>
+      </div>
+
+      <div>
+        <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-amber">
+          Dónde estamos
+        </h3>
+        <address class="mt-4 text-[15px] not-italic leading-relaxed text-paper/70">
+          {ESCUELA.calle}<br />
+          {ESCUELA.barrio}<br />
+          {ESCUELA.ciudad}, {ESCUELA.provincia}
+        </address>
+        <dl class="mt-5 space-y-1 text-[14px] text-paper/60">
+          {
+            ESCUELA.horarios.map(([dia, hora]) => (
+              <div class="flex justify-between gap-4 border-b border-paper/10 pb-1">
+                <dt>{dia}</dt>
+                <dd class="text-paper/80">{hora}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div>
+        <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-amber">
+          Links
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-[15px] text-paper/70">
+          <li><a class="hover:text-amber" href="/#combos">Combos y precios</a></li>
+          <li><a class="hover:text-amber" href="/#preguntas">Preguntas frecuentes</a></li>
+          <li>
+            <a class="hover:text-amber" href={ESCUELA.instagram} target="_blank" rel="noopener"
+              >Instagram</a
+            >
+          </li>
+          <li>
+            <a class="hover:text-amber" href={`mailto:${ESCUELA.email}`}>{ESCUELA.email}</a>
+          </li>
+          <li class="pt-2">
+            <a class="hover:text-amber" href="/politica-de-privacidad"
+              >Política de privacidad</a
+            >
+          </li>
+          <li>
+            <a class="hover:text-amber" href="/terminos-y-condiciones"
+              >Términos y condiciones</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-3 border-t border-paper/15 pt-6 text-[13px] text-paper/45 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {anio} {ESCUELA.nombre}. Todos los derechos reservados.</p>
+      <p>Precios vigentes en pesos argentinos. Sujetos a modificación sin previo aviso.</p>
+    </div>
+  </div>
+</footer>
